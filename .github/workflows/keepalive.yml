@@ -1,0 +1,29 @@
+name: Keep Scheduled Workflows Alive
+
+on:
+  schedule:
+    # Twice monthly (days 4 and 19) to prevent GitHub's 60-day inactivity pause
+    - cron: "45 14 4,19 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: avirian-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: Reset 60-day inactivity timer via Actions API
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-enable scheduled workflows (zero git commits)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow enable publish.yml
+          gh workflow enable keepalive.yml
+          echo "Successfully refreshed schedule timers for publish.yml and keepalive.yml."

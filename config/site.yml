@@ -1,0 +1,58 @@
+site:
+  name: "Avirian Weather"
+  schema_version: 1
+  model_name: "avw-mesoscale"
+  model_version: "0.1.0"
+
+map:
+  borders_image: "data/borders_map.png"
+  map_width_km: 1200.0
+  center_lat: -45.0
+  center_lon: -123.4
+  rotation_deg: 180
+  grid_spacing_km: 1.0
+  # Blank out the small non-geographic icon in the top-left corner of borders_map.png.
+  # Each entry is [u_min, v_min, u_max, v_max] in normalized [0, 1] image coordinates.
+  artifact_masks_uv:
+    - [0.0, 0.0, 0.05, 0.06]
+  coastline_gray_threshold: 115
+  region_border_gray_threshold: 215
+  coastline_closing_radius_px: 2
+
+terrain:
+  version: 1
+  seed: "0x4156495249414E31"
+  npz_path: "data/terrain/terrain_v1.npz"
+  rivers_geojson_path: "data/terrain/rivers.geojson"
+  preview_dir: "data/terrain/preview"
+  stats_path: "data/terrain/stats.md"
+  # Replace PENDING_APPROVAL with the exact SHA-256 printed by `python -m avw.terrain.build`
+  # once you approve the terrain previews and stats. The pipeline refuses to run otherwise.
+  sha256: "d6c09e0df05afb7e4fd0d246b1881eff8092025a12577d64c9626d7bdd0fc93a"
+
+drivers:
+  provider: "open_meteo"
+  cache_dir: ".cache/drivers"
+  forecast_cache_ttl_seconds: 1800
+  meta_cache_ttl_seconds: 900
+  history_hours: 48
+  forecast_hours: 240
+  spinup_days: 21
+  grid_margin_deg: 3.0
+  grid_n: 5
+  upwind_probe_km: 400.0
+  upwind_probe_quantize_deg: 0.5
+  deterministic_models:
+    - "ecmwf_ifs025"
+    - "gfs_seamless"
+    - "icon_seamless"
+  ensemble_models:
+    - "ecmwf_ifs025"
+    - "gfs_seamless"
+    - "icon_seamless"
+  ensemble_2d_subset_size: 12
+  ensemble_subset_seed: "0x415657454E533031"
+  stale_after_hours: 18.0
+  max_coords_per_request: 40
+  attribution:
+    - "Weather data by Open-Meteo.com (CC BY 4.0) — ECMWF IFS, NOAA GFS, DWD ICON, Copernicus ERA5."

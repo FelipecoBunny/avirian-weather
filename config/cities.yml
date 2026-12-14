@@ -1,0 +1,31 @@
+cities:
+  - id: "valia"
+    isCapital: true
+    regionId: "lila"
+    names:
+      en: "Valia"
+      pt: "Vália"
+      es: "Valia"
+      fr: "Valia"
+      it: "Valia"
+      ru: "Валия"
+      el: "Βάλια"
+      ja: ""
+      zh: ""
+      ko: ""
+      orguinian: "Мαlyα"
+    regionNames:
+      en: "Lila"
+      pt: "Lila"
+      es: "Lila"
+      fr: "Lila"
+      it: "Lila"
+      ru: "Лила"
+      el: "Λίλα"
+      ja: ""
+      zh: ""
+      ko: ""
+      orguinian: "Lylα"
+    utcOffsetSeconds: -28800
+    mapUV: [0.514, 0.407]
+    urbanRadiusKm: 6.0

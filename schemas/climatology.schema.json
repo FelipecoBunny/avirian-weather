@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avirian-weather.local/schemas/climatology.schema.json",
+  "title": "Avirian Weather Daily Climatology (Schema 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cityId",
+    "years",
+    "daily"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "cityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "years": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1950,
+        "maximum": 2100
+      }
+    },
+    "daily": {
+      "type": "array",
+      "minItems": 366,
+      "maxItems": 366,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doy",
+          "tMaxMeanC",
+          "tMaxP10C",
+          "tMaxP90C",
+          "tMinMeanC",
+          "tMinP10C",
+          "tMinP90C",
+          "precipMeanMm",
+          "snowDayProbPct"
+        ],
+        "properties": {
+          "doy": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 366
+          },
+          "tMaxMeanC": {
+            "type": "number"
+          },
+          "tMaxP10C": {
+            "type": "number"
+          },
+          "tMaxP90C": {
+            "type": "number"
+          },
+          "tMinMeanC": {
+            "type": "number"
+          },
+          "tMinP10C": {
+            "type": "number"
+          },
+          "tMinP90C": {
+            "type": "number"
+          },
+          "precipMeanMm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "snowDayProbPct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Structural parameters and their allowed calibration windows (Phase 5).
+# Never bias-correct outputs; only tune these structural causes within [min, max].
+parameters:
+  map_center_lat:
+    value: -45.0
+    min: -47.5
+    max: -42.5
+    unit: "deg"
+
+  valia_target_elevation_m:
+    value: 220.0
+    min: 150.0
+    max: 300.0
+    unit: "m"
+
+  coastal_range_crest_height_m:
+    value: 1250.0
+    min: 900.0
+    max: 1500.0
+    unit: "m"
+
+  coastal_range_crest_distance_km:
+    value: 48.0
+    min: 35.0
+    max: 60.0
+    unit: "km"
+
+  # Reserved for Phase 3 physics modules (declared upfront for auditability)
+  foehn_mixing_efficiency:
+    value: 0.55
+    min: 0.30
+    max: 0.80
+    unit: "1"
+
+  thermal_inertia_scale:
+    value: 1.00
+    min: 0.70
+    max: 1.30
+    unit: "1"
+
+  fetch_time_scale_s:
+    value: 14400.0
+    min: 7200.0
+    max: 28800.0
+    unit: "s"

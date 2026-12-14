@@ -1,0 +1,75 @@
+name: Climatology & Calibration (ERA5 2005–2024)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_year:
+        description: "First ERA5 reanalysis year (inclusive)"
+        required: true
+        default: "2005"
+        type: string
+      end_year:
+        description: "Last ERA5 reanalysis year (inclusive)"
+        required: true
+        default: "2024"
+        type: string
+      skip_brier:
+        description: "Skip recent ensemble Brier score check"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: avirian-climatology
+  cancel-in-progress: false
+
+jobs:
+  reanalysis-climatology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -e .
+
+      - name: Restore ERA5 & LTOP physics cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/climatology
+            .cache/physics
+          key: avw-era5-v1-${{ hashFiles('config/cities.yml', 'config/site.yml') }}-${{ inputs.start_year }}-${{ inputs.end_year }}
+          restore-keys: |
+            avw-era5-v1-${{ hashFiles('config/cities.yml', 'config/site.yml') }}-
+            avw-era5-v1-
+
+      - name: Run year-chunked ERA5 climatology & calibration
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ inputs.skip_brier }}" = "true" ]; then
+            EXTRA_FLAGS="--skip-brier"
+          fi
+          python -m avw.climatology.run \
+            --start-year "${{ inputs.start_year }}" \
+            --end-year "${{ inputs.end_year }}" \
+            --output-dir data/climatology \
+            --cache-dir .cache/climatology/era5 \
+            $EXTRA_FLAGS
+
+      - name: Append calibration report to Job Summary
+        run: cat data/climatology/calibration_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload climatology JSON & calibration report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: avirian-climatology-${{ inputs.start_year }}-${{ inputs.end_year }}
+          path: data/climatology/
+          retention-days: 90

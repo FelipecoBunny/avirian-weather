@@ -1,0 +1,94 @@
+# Section 7 alert rules — derived strictly from finished forecast & ensemble fields.
+# Alert text is NEVER published; the app localizes `textKey` with `peakValue`/`peakUnit`.
+
+likelihood:
+  watch_min_pct: 25.0      # T2 reached in 25%..50% of ensemble members -> watch
+  standard_min_pct: 50.0   # T1/T2/T3 reached in >= 50% of members -> advisory/warning/severe
+
+rules:
+  wind:
+    window_hours: 1
+    peak_unit: "m/s"
+    # Thresholds stored in km/h (matching Section 7) and converted to m/s in engine.py
+    t1: { mean_kmh: 50.0, gust_kmh: 75.0 }
+    t2: { mean_kmh: 62.0, gust_kmh: 90.0 }
+    t3: { mean_kmh: 89.0, gust_kmh: 120.0 }
+    text_keys:
+      advisory: "alert.wind.strong"
+      watch: "alert.wind.galeWatch"
+      warning: "alert.wind.gale"
+      severe: "alert.wind.storm"
+
+  rain:
+    window_hours: 6
+    t2_alt_window_hours: 24
+    peak_unit: "mm"
+    t1: { sum_6h_mm: 15.0 }
+    t2: { sum_6h_mm: 30.0, sum_24h_mm: 50.0 }
+    t3: { sum_6h_mm: 50.0 }
+    text_keys:
+      advisory: "alert.rain.heavy"
+      watch: "alert.rain.heavyWatch"
+      warning: "alert.rain.floodWarning"
+      severe: "alert.rain.extreme"
+
+  snow:
+    t1_window_hours: 6
+    window_hours: 12
+    peak_unit: "cm"
+    t1: { sum_6h_cm: 2.0 }
+    t2: { sum_12h_cm: 5.0 }
+    t3: { sum_12h_cm: 15.0 }
+    text_keys:
+      advisory: "alert.snow.light"
+      watch: "alert.snow.heavyWatch"
+      warning: "alert.snow.heavy"
+      severe: "alert.snow.blizzard"
+
+  frost:
+    window: "daily_min"
+    peak_unit: "C"
+    t1: { min_c: -2.0 }
+    t2: { min_c: -5.0 }
+    t3: { min_c: -9.0 }
+    text_keys:
+      advisory: "alert.frost.advisory"
+      watch: "alert.frost.hardWatch"
+      warning: "alert.frost.hard"
+      severe: "alert.frost.severe"
+
+  fog:
+    window_hours: 3
+    peak_unit: "m"
+    t1: { vis_lt_m: 500.0 }
+    t2: { vis_lt_m: 200.0 }
+    t3: { vis_lt_m: 50.0 }
+    text_keys:
+      advisory: "alert.fog.advisory"
+      watch: "alert.fog.denseWatch"
+      warning: "alert.fog.dense"
+      severe: "alert.fog.freezingOrZero"
+
+  heat:
+    window: "daily_max"
+    peak_unit: "C"
+    t1: { max_c: 27.0 }
+    t2: { max_c: 30.0 }
+    t3: { max_c: 33.0 }
+    text_keys:
+      advisory: "alert.heat.advisory"
+      watch: "alert.heat.watch"
+      warning: "alert.heat.warning"
+      severe: "alert.heat.extreme"
+
+  thunder:
+    window_hours: 1
+    peak_unit: "J/kg"
+    t1: { cape_jkg: 300.0 }
+    t2: { cape_jkg: 800.0 }
+    t3: { cape_jkg: 1500.0 }
+    text_keys:
+      advisory: "alert.thunder.isolated"
+      watch: "alert.thunder.watch"
+      warning: "alert.thunder.warning"
+      severe: "alert.thunder.severe"

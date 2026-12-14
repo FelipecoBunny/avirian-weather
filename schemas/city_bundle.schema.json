@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avirian-weather.local/schemas/city_bundle.schema.json",
+  "title": "Avirian Weather City Bundle (Schema 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cityId",
+    "issuedAt",
+    "location",
+    "current",
+    "hourly",
+    "daily",
+    "airQuality",
+    "alerts",
+    "sunCheck",
+    "provenance"
+  ],
+  "$defs": {
+    "ConditionCode": {
+      "enum": [
+        "clear",
+        "mostlyClear",
+        "partlyCloudy",
+        "mostlyCloudy",
+        "cloudy",
+        "fog",
+        "drizzle",
+        "lightRain",
+        "rain",
+        "heavyRain",
+        "showers",
+        "sleet",
+        "freezingRain",
+        "flurries",
+        "lightSnow",
+        "snow",
+        "heavySnow",
+        "snowShowers",
+        "windy",
+        "thunderstorms"
+      ]
+    },
+    "HourRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "tempC",
+        "apparentC",
+        "dewC",
+        "rhPct",
+        "mslHpa",
+        "stationHpa",
+        "mslTrend3hHpa",
+        "windMs",
+        "gustMs",
+        "windDirDeg",
+        "cloudPct",
+        "cloudLowPct",
+        "cloudMidPct",
+        "cloudHighPct",
+        "precipMm",
+        "rainMm",
+        "snowWeMm",
+        "snowfallCm",
+        "precipProbPct",
+        "precipType",
+        "snowDepthCm",
+        "visibilityM",
+        "uvIndex",
+        "ghiWm2",
+        "freezingLevelM",
+        "condition",
+        "isDay",
+        "tempP10C",
+        "tempP90C",
+        "precipP90Mm",
+        "gustP90Ms"
+      ],
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1577836800
+        },
+        "tempC": {
+          "type": "number",
+          "minimum": -80,
+          "maximum": 60
+        },
+        "apparentC": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 70
+        },
+        "dewC": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 50
+        },
+        "rhPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mslHpa": {
+          "type": "number",
+          "minimum": 850,
+          "maximum": 1090
+        },
+        "stationHpa": {
+          "type": "number",
+          "minimum": 600,
+          "maximum": 1090
+        },
+        "mslTrend3hHpa": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 60
+        },
+        "windMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "gustMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 160
+        },
+        "windDirDeg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359
+        },
+        "cloudPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cloudLowPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cloudMidPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cloudHighPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "precipMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rainMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "snowWeMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "snowfallCm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "precipProbPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "precipType": {
+          "enum": [
+            "none",
+            "rain",
+            "snow",
+            "sleet",
+            "freezingRain",
+            "mixed"
+          ]
+        },
+        "snowDepthCm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "visibilityM": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "uvIndex": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "ghiWm2": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1500
+        },
+        "freezingLevelM": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "condition": {
+          "$ref": "#/$defs/ConditionCode"
+        },
+        "isDay": {
+          "type": "boolean"
+        },
+        "tempP10C": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 65
+        },
+        "tempP90C": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 65
+        },
+        "precipP90Mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gustP90Ms": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        }
+      }
+    },
+    "DayRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "tMaxC",
+        "tMinC",
+        "tMaxP10C",
+        "tMaxP90C",
+        "tMinP10C",
+        "tMinP90C",
+        "apparentMaxC",
+        "apparentMinC",
+        "precipMm",
+        "rainMm",
+        "snowfallCm",
+        "precipProbPct",
+        "precipHours",
+        "windMaxMs",
+        "gustMaxMs",
+        "windDirDomDeg",
+        "uvMax",
+        "cloudMeanPct",
+        "sunshineHours",
+        "rhMeanPct",
+        "dewMinC",
+        "dewMaxC",
+        "visMinM",
+        "mslMeanHpa",
+        "condition"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "tMaxC": {
+          "type": "number"
+        },
+        "tMinC": {
+          "type": "number"
+        },
+        "tMaxP10C": {
+          "type": "number"
+        },
+        "tMaxP90C": {
+          "type": "number"
+        },
+        "tMinP10C": {
+          "type": "number"
+        },
+        "tMinP90C": {
+          "type": "number"
+        },
+        "apparentMaxC": {
+          "type": "number"
+        },
+        "apparentMinC": {
+          "type": "number"
+        },
+        "precipMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rainMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "snowfallCm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "precipProbPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "precipHours": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "windMaxMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gustMaxMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "windDirDomDeg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359
+        },
+        "uvMax": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "cloudMeanPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sunshineHours": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "rhMeanPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dewMinC": {
+          "type": "number"
+        },
+        "dewMaxC": {
+          "type": "number"
+        },
+        "visMinM": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "mslMeanHpa": {
+          "type": "number",
+          "minimum": 850,
+          "maximum": 1090
+        },
+        "condition": {
+          "$ref": "#/$defs/ConditionCode"
+        }
+      }
+    },
+    "AirRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "pm25",
+        "pm10",
+        "o3",
+        "no2",
+        "so2",
+        "eaqi",
+        "dominant"
+      ],
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1577836800
+        },
+        "pm25": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pm10": {
+          "type": "number",
+          "minimum": 0
+        },
+        "o3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "no2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "so2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "eaqi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "dominant": {
+          "enum": [
+            "pm25",
+            "pm10",
+            "o3",
+            "no2",
+            "so2"
+          ]
+        }
+      }
+    },
+    "AlertRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "severity",
+        "issuedAt",
+        "startsAt",
+        "endsAt",
+        "likelihoodPct",
+        "peakValue",
+        "peakUnit",
+        "textKey"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "wind",
+            "rain",
+            "snow",
+            "frost",
+            "fog",
+            "heat",
+            "thunder"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "advisory",
+            "watch",
+            "warning",
+            "severe"
+          ]
+        },
+        "issuedAt": {
+          "type": "integer",
+          "minimum": 1577836800
+        },
+        "startsAt": {
+          "type": "integer",
+          "minimum": 1577836800
+        },
+        "endsAt": {
+          "type": "integer",
+          "minimum": 1577836800
+        },
+        "likelihoodPct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "peakValue": {
+          "type": "number"
+        },
+        "peakUnit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "textKey": {
+          "type": "string",
+          "pattern": "^alert\\.[a-z]+\\.[a-zA-Z0-9_]+$"
+        }
+      }
+    },
+    "SunCheckRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "sunrise",
+        "sunset",
+        "solarNoon",
+        "civilDawn",
+        "civilDusk"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sunrise": {
+          "type": "integer"
+        },
+        "sunset": {
+          "type": "integer"
+        },
+        "solarNoon": {
+          "type": "integer"
+        },
+        "civilDawn": {
+          "type": "integer"
+        },
+        "civilDusk": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "cityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuedAt": {
+      "type": "integer",
+      "minimum": 1577836800
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "elevationM",
+        "utcOffsetSeconds"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "elevationM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "utcOffsetSeconds": {
+          "type": "integer",
+          "minimum": -43200,
+          "maximum": 50400
+        }
+      }
+    },
+    "current": {
+      "$ref": "#/$defs/HourRecord"
+    },
+    "hourly": {
+      "type": "array",
+      "minItems": 289,
+      "maxItems": 289,
+      "items": {
+        "$ref": "#/$defs/HourRecord"
+      }
+    },
+    "daily": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 14,
+      "items": {
+        "$ref": "#/$defs/DayRecord"
+      }
+    },
+    "airQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "hourly"
+      ],
+      "properties": {
+        "current": {
+          "$ref": "#/$defs/AirRecord"
+        },
+        "hourly": {
+          "type": "array",
+          "minItems": 289,
+          "maxItems": 289,
+          "items": {
+            "$ref": "#/$defs/AirRecord"
+          }
+        }
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AlertRecord"
+      }
+    },
+    "sunCheck": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/SunCheckRecord"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drivers",
+        "ensembleMembers",
+        "inputHashes",
+        "computeSeconds",
+        "terrainVersion"
+      ],
+      "properties": {
+        "drivers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ensembleMembers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inputHashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "computeSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "terrainVersion": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

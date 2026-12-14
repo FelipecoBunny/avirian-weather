@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avirian-weather"
+version = "0.1.0"
+description = "Server-side mesoscale weather simulation pipeline for Avirian"
+requires-python = ">=3.12"
+dependencies = [
+  "astral>=3.2,<4.0",
+  "httpx>=0.27,<1.0",
+  "jsonschema>=4.23,<5.0",
+  "matplotlib>=3.9,<4.0",
+  "numpy>=2.0,<3.0",
+  "pandas>=2.2,<3.0",
+  "pillow>=10.4,<12.0",
+  "pyyaml>=6.0,<7.0",
+  "scipy>=1.14,<2.0",
+  "xarray>=2024.9,<2027.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

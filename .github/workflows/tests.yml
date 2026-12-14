@@ -1,0 +1,35 @@
+name: Unit Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Run pytest suite (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package with dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Verify frozen terrain SHA-256 integrity
+        run: python -c "from avw.terrain.io import load_verified_terrain; load_verified_terrain('config/site.yml'); print('Terrain SHA-256 OK')"
+
+      - name: Run full pytest suite
+        run: pytest -v

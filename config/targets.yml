@@ -1,0 +1,127 @@
+# Section 8 climate targets for Valia — VALIDATION ONLY.
+# Targets are checked in the Phase 5 calibration job and reported; they never
+# alter, clip, or bias-correct published forecast values.
+
+city_id: "valia"
+reanalysis_years: [2005, 2024]
+
+targets:
+  summer_t_max_mean_c:
+    label: "Summer (Dec-Feb) mean daily max"
+    min: 19.0
+    max: 22.0
+    unit: "°C"
+
+  summer_t_min_mean_c:
+    label: "Summer (Dec-Feb) mean daily min"
+    min: 8.0
+    max: 10.0
+    unit: "°C"
+
+  summer_foehn_hot_days_ge_26c:
+    label: "Summer foehn-warmed days with max >= 26 °C"
+    min: 3.0
+    max: 10.0
+    unit: "days/summer"
+
+  winter_t_max_mean_c:
+    label: "Winter (Jun-Aug) mean daily max"
+    min: 7.0
+    max: 10.0
+    unit: "°C"
+
+  winter_t_min_mean_c:
+    label: "Winter (Jun-Aug) mean daily min"
+    min: -2.0
+    max: 1.0
+    unit: "°C"
+
+  winter_cold_nights_le_m4c:
+    label: "Winter nights with min <= -4 °C"
+    min: 3.0
+    max: 12.0
+    unit: "nights/winter"
+
+  abs_min_ge_c:
+    label: "20-year absolute minimum (>= -8 °C)"
+    min: -8.5
+    max: 5.0
+    unit: "°C"
+
+  summer_diurnal_range_c:
+    label: "Summer mean diurnal temperature range"
+    min: 10.0
+    max: 13.0
+    unit: "°C"
+
+  winter_diurnal_range_c:
+    label: "Winter mean diurnal temperature range"
+    min: 7.0
+    max: 10.0
+    unit: "°C"
+
+  annual_precip_mm:
+    label: "Annual precipitation"
+    min: 600.0
+    max: 900.0
+    unit: "mm/yr"
+
+  wet_days_ge_1mm:
+    label: "Days per year with >= 1 mm precipitation"
+    min: 90.0
+    max: 130.0
+    unit: "days/yr"
+
+  rain_shadow_ratio:
+    label: "Windward-coast / Valia precipitation ratio"
+    min: 1.8
+    max: 10.0
+    unit: "x"
+
+  winter_snow_days:
+    label: "Light snow days per winter (Jun-Aug)"
+    min: 4.0
+    max: 12.0
+    unit: "days/winter"
+
+  annual_snowfall_cm:
+    label: "Mean seasonal snowfall (< 30 cm)"
+    min: 0.0
+    max: 30.0
+    unit: "cm/yr"
+
+  snow_lying_0900_days:
+    label: "Snow lying >= 1 cm at 09:00 local (< 8 days/yr)"
+    min: 0.0
+    max: 8.0
+    unit: "days/yr"
+
+  median_snow_persistence_h:
+    label: "Median snow-cover episode persistence (<= 24 h)"
+    min: 0.0
+    max: 24.0
+    unit: "hours"
+
+  annual_sunshine_hours:
+    label: "Annual bright sunshine hours"
+    min: 1700.0
+    max: 2100.0
+    unit: "h/yr"
+
+  sunshine_ratio_vs_windward:
+    label: "Valia / windward-coast sunshine ratio (markedly sunnier)"
+    min: 1.15
+    max: 5.0
+    unit: "x"
+
+  mean_wind_10m_ms:
+    label: "Mean 10 m wind speed"
+    min: 3.0
+    max: 5.0
+    unit: "m/s"
+
+  gale_gust_days_ge_90kmh:
+    label: "Days per year with gusts >= 90 km/h (25 m/s)"
+    min: 1.0
+    max: 15.0
+    unit: "days/yr"
