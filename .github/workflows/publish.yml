@@ -1,9 +1,6 @@
 name: Publish Avirian Weather
 
 on:
-  schedule:
-    # Run every hour at minute 17 UTC (avoids top-of-hour GitHub cron congestion)
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
