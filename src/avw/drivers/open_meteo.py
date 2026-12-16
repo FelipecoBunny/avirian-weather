@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -640,8 +641,14 @@ class OpenMeteoProvider(DriverProvider):
                         vars_count=len(ENSEMBLE_CORE_VARS) * 10,
                     )
                     req_vars = list(ENSEMBLE_CORE_VARS)
-                except DriverError:
+                except DriverError as exc:
+                    print(
+                        f"[avw.open_meteo] Deterministic model {model_id} failed: {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
                     continue
+
 
             # Discover member suffixes dynamically from the first city's temperature_2m keys
             first_hourly = responses[0].get("hourly", {})
