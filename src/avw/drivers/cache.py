@@ -60,9 +60,10 @@ class CachedHttpClient:
     def __init__(
         self,
         cache_dir: str | Path = ".cache/drivers",
-        timeout_seconds: float = 45.0,
+        timeout_seconds: float = 60.0,
+        connect_timeout_seconds: float = 15.0,
         max_retries: int = 5,
-        base_backoff_seconds: float = 1.5,
+        base_backoff_seconds: float = 3.0,
         transport: httpx.BaseTransport | None = None,
         sleep_fn=time.sleep,
         clock_fn=time.time,
@@ -76,7 +77,12 @@ class CachedHttpClient:
         self.stats = BudgetStats()
         self.payload_hashes: set[str] = set()
         self._client = httpx.Client(
-            timeout=httpx.Timeout(timeout_seconds),
+            timeout=httpx.Timeout(
+                connect=connect_timeout_seconds,
+                read=timeout_seconds,
+                write=connect_timeout_seconds,
+                pool=connect_timeout_seconds,
+            ),
             headers={"User-Agent": "avirian-weather/0.1 (+https://github.com/avirian-weather)"},
             transport=transport,
             follow_redirects=True,
