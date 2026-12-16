@@ -53,6 +53,6 @@ drivers:
   ensemble_2d_subset_size: 12
   ensemble_subset_seed: "0x415657454E533031"
   stale_after_hours: 18.0
-  max_coords_per_request: 40
+  max_coords_per_request: 8
   attribution:
     - "Weather data by Open-Meteo.com (CC BY 4.0) — ECMWF IFS, NOAA GFS, DWD ICON, Copernicus ERA5."
